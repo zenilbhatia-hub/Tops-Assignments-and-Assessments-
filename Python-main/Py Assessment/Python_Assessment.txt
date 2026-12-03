@@ -1,0 +1,233 @@
+TOPS TECHNOLOGIES
+PYTHON FOR DATA ANALYTICS - ASSESSMENT
+
+Dataset: sales_data_sample.csv
+
+SECTION A: CONCEPT APPLICATION
+
+1. String methods:
+Use strip() to remove extra spaces and title() to fix inconsistent casing.
+
+Example:
+product_name = "  classic cars  "
+product_name = product_name.strip().title()
+
+
+2. CSV numeric values:
+CSV data can be read as text. The float() function converts a value to a floating-point number.
+
+Example:
+sales = "15000.50"
+sales = float(sales)
+
+
+3. Best data structure:
+A dictionary is suitable for mapping product names to total sales because the product name can be the key and sales can be the value.
+
+Example:
+sales = {
+    "Classic Cars": 150000,
+    "Motorcycles": 85000
+}
+
+
+4. for loop vs sum():
+sum() is useful for directly calculating a total.
+A for loop is useful when each value needs additional processing or a condition.
+
+
+5. Preventing TypeError:
+Convert the value to a numeric type before comparing it with a number. try-except can handle invalid values.
+
+
+6. Modularizing a pipeline:
+Separate functions make code easier to understand, debug, reuse and maintain. A single large code block is harder to maintain and debug.
+
+
+SECTION B: PRACTICAL TASK
+
+Pandas is used for the data-processing part. The required Python concepts such as string methods, iteration, dictionary and conditional logic are also demonstrated.
+
+COMPLETE CODE:
+
+import pandas as pd
+
+# Load dataset
+df = pd.read_csv("sales_data_sample.csv", encoding="latin1")
+
+# 1. Clean PRODUCTLINE using Python string methods
+df["PRODUCTLINE"] = df["PRODUCTLINE"].str.strip().str.title()
+
+# 2. Clean SALES and convert to float
+df["SALES"] = (
+    df["SALES"]
+    .astype(str)
+    .str.replace(r"[^0-9.]", "", regex=True)
+    .astype(float)
+)
+
+# 3. Create cumulative sales dictionary
+product_sales = df.groupby("PRODUCTLINE")["SALES"].sum().to_dict()
+
+# 4. Categorize product lines
+for product, total_sales in product_sales.items():
+    if total_sales > 100000:
+        category = "High Revenue Product"
+    else:
+        category = "Normal Revenue Product"
+
+    print(product, ":", round(total_sales, 2), "->", category)
+
+
+SECTION C: MINI PROJECT
+
+TITLE:
+Automated Sales Integrity & Reporting Engine
+
+PROBLEM STATEMENT:
+Transform a fragmented regional retail export into a validated, high-integrity dataset by automating the identification of data type mismatches and revenue outliers.
+
+DATASET:
+sales_data_sample.csv
+
+COMPLETE PANDAS-BASED PYTHON CODE:
+
+import pandas as pd
+
+# --------------------------------------------------
+# 1. LOAD DATA
+# --------------------------------------------------
+
+df = pd.read_csv("sales_data_sample.csv", encoding="latin1")
+
+
+# --------------------------------------------------
+# 2. CLEAN DATA
+# --------------------------------------------------
+
+# Clean PRODUCTLINE
+df["PRODUCTLINE"] = df["PRODUCTLINE"].str.strip().str.title()
+
+# Clean SALES and convert to float
+df["SALES"] = (
+    df["SALES"]
+    .astype(str)
+    .str.replace(r"[^0-9.]", "", regex=True)
+    .astype(float)
+)
+
+
+# --------------------------------------------------
+# 3. VALIDATE DATA
+# --------------------------------------------------
+
+invalid_sales = df["SALES"].isna().sum()
+
+valid_data = df.dropna(subset=["SALES"]).copy()
+
+
+# --------------------------------------------------
+# 4. CALCULATE REVENUE
+# --------------------------------------------------
+
+product_sales = (
+    valid_data
+    .groupby("PRODUCTLINE")["SALES"]
+    .sum()
+)
+
+
+# --------------------------------------------------
+# 5. CATEGORIZE PRODUCTS
+# --------------------------------------------------
+
+print("=" * 60)
+print("AUTOMATED SALES INTEGRITY REPORT")
+print("=" * 60)
+
+print("Invalid Records:", invalid_sales)
+
+print()
+print("PRODUCT REVENUE")
+print("-" * 60)
+
+for product, sales in product_sales.items():
+
+    if sales > 100000:
+        category = "High Revenue Product"
+    else:
+        category = "Normal Revenue Product"
+
+    print(
+        product,
+        ":",
+        round(sales, 2),
+        "->",
+        category
+    )
+
+
+# --------------------------------------------------
+# 6. DETECT REVENUE OUTLIERS
+# --------------------------------------------------
+
+q1 = product_sales.quantile(0.25)
+q3 = product_sales.quantile(0.75)
+
+iqr = q3 - q1
+
+upper_limit = q3 + (1.5 * iqr)
+
+outliers = product_sales[product_sales > upper_limit]
+
+
+# --------------------------------------------------
+# 7. OUTLIER REPORT
+# --------------------------------------------------
+
+print()
+print("POTENTIAL REVENUE OUTLIERS")
+print("-" * 60)
+
+if len(outliers) > 0:
+
+    for product, sales in outliers.items():
+        print(product, ":", round(sales, 2))
+
+else:
+    print("No potential outliers found.")
+
+
+# --------------------------------------------------
+# 8. FINAL SUMMARY
+# --------------------------------------------------
+
+print()
+print("SUMMARY")
+print("-" * 60)
+print("Total Records:", len(df))
+print("Valid Records:", len(valid_data))
+print("Invalid Records:", invalid_sales)
+print("Product Lines:", len(product_sales))
+
+
+DOCUMENTED CLEANING LOGIC
+
+1. Pandas is used to load the CSV dataset.
+2. PRODUCTLINE is cleaned with strip() and title().
+3. SALES is cleaned by removing non-numeric characters.
+4. SALES is converted to float.
+5. Invalid SALES values are identified.
+6. Invalid records are excluded from revenue calculations.
+7. groupby() and sum() calculate cumulative sales for each PRODUCTLINE.
+8. Products with sales above 100,000 are classified as High Revenue Product.
+9. The IQR method is used to identify potential revenue outliers.
+10. A console summary report is printed.
+
+REQUIRED LIBRARY:
+
+pandas
+
+INSTALL IF NEEDED:
+
+pip install pandas

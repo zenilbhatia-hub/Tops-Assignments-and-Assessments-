@@ -1,0 +1,756 @@
+31. Count strings where first and last characters are same
+
+lst = ['abc', 'xyz', 'aba', '1221']
+count = 0
+
+for s in lst:
+    if len(s) >= 2 and s[0] == s[-1]:
+        count += 1
+
+print(count)
+
+Output
+
+2
+
+
+32. Remove duplicates from a list
+
+lst = [1, 2, 2, 3, 4, 4]
+print(list(set(lst)))
+
+Output
+
+[1, 2, 3, 4]
+
+
+33. Check list is empty or not
+
+lst = []
+
+if not lst:
+    print('Empty')
+else:
+    print('Not Empty')
+
+Output
+
+Empty
+
+
+34. Check common member
+
+def common(a, b):
+    return any(x in b for x in a)
+
+print(common([1, 2, 3], [3, 4, 5]))
+
+Output
+
+True
+
+
+35. First and last 5 square numbers
+
+sq = [x**2 for x in range(1, 31)]
+
+print(sq[:5])
+print(sq[-5:])
+
+Output
+
+[1, 4, 9, 16, 25]
+[676, 729, 784, 841, 900]
+
+
+36. Unique elements from a list
+
+def unique(lst):
+    return list(set(lst))
+
+print(unique([1, 1, 2, 3, 3]))
+
+Output
+
+[1, 2, 3]
+
+
+37. Convert character list into string
+
+chars = ['P', 'y', 't', 'h', 'o', 'n']
+print(''.join(chars))
+
+Output
+
+Python
+
+
+38. Select random item from list
+
+import random
+
+lst = [10, 20, 30, 40]
+print(random.choice(lst))
+
+Possible Output
+
+20
+
+
+39. Find second smallest number
+
+lst = [5, 1, 3, 2, 4]
+
+lst = sorted(set(lst))
+print(lst[1])
+
+Output
+
+2
+
+
+40. Get unique values from list
+
+lst = [1, 2, 2, 3, 3]
+print(list(set(lst)))
+
+Output
+
+[1, 2, 3]
+
+
+41. Check whether list contains sublist
+
+main = [1, 2, [3, 4], 5]
+print([3, 4] in main)
+
+Output
+
+True
+
+
+42. Split list into variables
+
+lst = [10, 20, 30]
+
+a, b, c = lst
+
+print(a, b, c)
+
+Output
+
+10 20 30
+
+
+43. Tuple and Difference
+
+lst = [1, 2, 3]
+tup = (1, 2, 3)
+
+print(type(lst))
+print(type(tup))
+
+Output
+
+<class 'list'>
+<class 'tuple'>
+
+Difference
+
+* List → Mutable
+* Tuple → Immutable
+
+
+44. Create tuple with different data types
+
+t = (10, 'Hello', 3.14, True)
+print(t)
+
+Output
+
+(10, 'Hello', 3.14, True)
+
+
+45. Unzip list of tuples
+
+lst = [(1, 'a'), (2, 'b')]
+
+x, y = zip(*lst)
+
+print(list(x))
+print(list(y))
+
+Output
+
+[1, 2]
+['a', 'b']
+
+
+46. Convert list of tuples into dictionary
+
+lst = [('a', 1), ('b', 2)]
+print(dict(lst))
+
+Output
+
+{'a': 1, 'b': 2}
+
+
+47. Create dictionary using tuples
+
+t = (('name', 'Zenil'), ('age', 22))
+print(dict(t))
+
+Output
+
+{'name': 'Zenil', 'age': 22}
+
+
+48. Sort dictionary by value
+
+d = {'a': 3, 'b': 1, 'c': 2}
+
+print(dict(sorted(d.items(), key=lambda x: x[1])))
+print(dict(sorted(d.items(), key=lambda x: x[1], reverse=True)))
+
+Output
+
+{'b': 1, 'c': 2, 'a': 3}
+{'a': 3, 'c': 2, 'b': 1}
+
+
+49. Concatenate dictionaries
+
+d1 = {'a': 1}
+d2 = {'b': 2}
+
+d = {**d1, **d2}
+print(d)
+
+Output
+
+{'a': 1, 'b': 2}
+
+
+50. Check if key exists
+
+d = {'x': 100}
+
+print('x' in d)
+
+Output
+
+True
+
+
+51. Traverse dictionary
+
+d = {'a': 1, 'b': 2}
+
+for k, v in d.items():
+    print(k, v)
+
+Output
+
+a 1
+b 2
+
+
+52. Check presence of key
+
+d = {'name': 'Zenil'}
+
+print('name' in d)
+
+Output
+
+True
+
+
+53. Dictionary with keys 1 to 15
+
+d = {x: x*x for x in range(1, 16)}
+print(d)
+
+Output
+
+{1: 1, 2: 4, 3: 9, ..., 15: 225}
+
+
+54. Check multiple keys exist
+
+d = {'a': 1, 'b': 2, 'c': 3}
+
+print(all(k in d for k in ('a', 'b')))
+
+Output
+
+True
+
+
+55. Merge two dictionaries
+
+d1 = {'a': 1}
+d2 = {'b': 2}
+
+d1.update(d2)
+print(d1)
+
+Output
+
+{'a': 1, 'b': 2}
+
+
+56. Map two lists into dictionary
+
+keys = ['a', 'b', 'c', 'd']
+values = [400, 400, 300, 400]
+
+print(dict(zip(keys, values)))
+
+Output
+
+{'a': 400, 'b': 400, 'c': 300, 'd': 400}
+
+
+57. Highest 3 values in dictionary
+
+d = {'a': 10, 'b': 50, 'c': 30, 'd': 40}
+
+print(sorted(d.values(), reverse=True)[:3])
+
+Output
+
+[50, 40, 30]
+
+
+58. Combine values in list of dictionaries
+
+from collections import Counter
+
+data = [
+    {'item': 'item1', 'amount': 400},
+    {'item': 'item2', 'amount': 300},
+    {'item': 'item1', 'amount': 750}
+]
+
+c = Counter()
+
+for d in data:
+    c[d['item']] += d['amount']
+
+print(c)
+
+Output
+
+Counter({'item1': 1150, 'item2': 300})
+
+
+59–60. Count letters from string
+
+s = 'w3resource'
+
+d = {}
+
+for ch in s:
+    d[ch] = d.get(ch, 0) + 1
+
+print(d)
+
+Output
+
+{'w': 1, '3': 1, 'r': 2, 'e': 2, 's': 1, 'o': 1, 'u': 1, 'c': 1}
+
+
+61. Factorial function
+
+def factorial(n):
+    if n == 0:
+        return 1
+    return n * factorial(n - 1)
+
+print(factorial(5))
+
+Output
+
+120
+
+
+62. Check number in range
+
+def in_range(n, start, end):
+    return start <= n <= end
+
+print(in_range(5, 1, 10))
+
+Output
+
+True
+
+
+63. Check perfect number
+
+def perfect(n):
+    return sum(i for i in range(1, n) if n % i == 0) == n
+
+print(perfect(6))
+
+Output
+
+True
+
+
+64. Check palindrome
+
+def palindrome(s):
+    return s == s[::-1]
+
+print(palindrome('madam'))
+
+Output
+
+True
+
+
+65. Basic types of functions
+
+* Built-in
+* User-defined
+* Lambda
+
+Example:
+
+print(len('Python'))
+
+Output
+
+6
+
+
+66. Random item from list or tuple
+
+import random
+
+print(random.choice([1, 2, 3]))
+print(random.choice((10, 20, 30)))
+
+Possible Output
+
+2
+20
+
+
+67. Random item from range
+
+import random
+
+print(random.choice(range(1, 11)))
+
+Possible Output
+
+7
+
+
+68. Random number
+
+import random
+
+print(random.randint(1, 100))
+
+Possible Output
+
+54
+
+
+69. Set starting value for random numbers
+
+import random
+
+random.seed(10)
+print(random.randint(1, 100))
+
+Output
+
+74
+
+
+70. Shuffle list in place
+
+import random
+
+lst = [1, 2, 3, 4]
+
+random.shuffle(lst)
+
+print(lst)
+
+Possible Output
+
+[3, 1, 4, 2]
+
+
+71. File handling modes
+
+f = open('demo.txt', 'w')
+f.write('Hello')
+f.close()
+print('File created')
+
+Output
+
+File created
+
+
+72. Read entire file
+
+with open('demo.txt', 'r') as f:
+    print(f.read())
+
+Output
+
+Hello
+
+
+73. Append text to file
+
+with open('demo.txt', 'a') as f:
+    f.write('\nPython')
+
+with open('demo.txt', 'r') as f:
+    print(f.read())
+
+Output
+
+Hello
+Python
+
+
+74. Read first n lines
+
+with open('demo.txt', 'r') as f:
+    for i in range(1):
+        print(f.readline(), end='')
+
+Output
+
+Hello
+
+
+75. Read last n lines
+
+with open('demo.txt', 'r') as f:
+    lines = f.readlines()
+
+print(lines[-1])
+
+Output
+
+Python
+
+
+76. Read file into list
+
+with open('demo.txt', 'r') as f:
+    lines = f.readlines()
+
+print(lines)
+
+Output
+
+['Hello\n', 'Python']
+
+
+77. Read file into variable
+
+with open('demo.txt', 'r') as f:
+    data = f.read()
+
+print(data)
+
+Output
+
+Hello
+Python
+
+
+78. Find longest word
+
+text = 'Python SQL PowerBI'
+words = text.split()
+
+print(max(words, key=len))
+
+Output
+
+PowerBI
+
+
+79. Count number of lines
+
+with open('demo.txt', 'r') as f:
+    print(len(f.readlines()))
+
+Output
+
+2
+
+
+80. Count frequency of words
+
+from collections import Counter
+
+text = 'python sql python'
+
+print(Counter(text.split()))
+
+Output
+
+Counter({'python': 2, 'sql': 1})
+
+
+81. Write list to file
+
+lst = ['Python', 'SQL']
+
+with open('demo2.txt', 'w') as f:
+    for item in lst:
+        f.write(item + '\n')
+
+print('Written successfully')
+
+Output
+
+Written successfully
+
+
+82. Copy contents of file
+
+with open('demo.txt', 'r') as src:
+    data = src.read()
+
+with open('copy.txt', 'w') as dst:
+    dst.write(data)
+
+print('Copied')
+
+Output
+
+Copied
+
+
+83. Exception handling
+
+try:
+    print(10 / 0)
+except ZeroDivisionError:
+    print('Cannot divide by zero')
+
+Output
+
+Cannot divide by zero
+
+
+84. Multiple except blocks
+
+try:
+    x = int('abc')
+except ValueError:
+    print('Value Error')
+except TypeError:
+    print('Type Error')
+
+Output
+
+Value Error
+
+
+85. Else with try-except
+
+try:
+    x = 10 / 2
+except ZeroDivisionError:
+    print('Error')
+else:
+    print('No Error')
+
+Output
+
+No Error
+
+
+86. One except for multiple exceptions
+
+try:
+    x = int('abc')
+except (ValueError, TypeError):
+    print('Handled')
+
+Output
+
+Handled
+
+
+87. Finally block
+
+try:
+    print(10 / 0)
+except ZeroDivisionError:
+    print('Error')
+finally:
+    print('Finally executed')
+
+Output
+
+Error
+Finally executed
+
+
+88. What happens when '1' == 1
+
+print('1' == 1)
+
+Output
+
+False
+
+
+89. Try / Except / Finally
+
+try:
+    num = int(input('Enter number: '))
+    print(10 / num)
+
+except ValueError:
+    print('Invalid Input')
+
+except ZeroDivisionError:
+    print('Cannot divide by zero')
+
+finally:
+    print('Program Ended')
+
+Sample Output
+
+Enter number: 2
+5.0
+Program Ended
+
+
+90. Allow only odd numbers
+
+num = int(input('Enter odd number: '))
+
+if num % 2 == 0:
+    raise Exception('Even number entered!')
+else:
+    print('Valid odd number')
+
+Sample Output (Odd)
+
+Enter odd number: 5
+Valid odd number
+
+Sample Output (Even)
+
+Enter odd number: 4
+Exception: Even number entered!
